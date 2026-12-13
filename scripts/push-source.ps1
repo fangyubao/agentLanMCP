@@ -9,6 +9,7 @@ $RepoUrl = "https://github.com/fangyubao/agentLanMCP.git"
 
 if (-not (Test-Path -LiteralPath $SourceZip)) { throw "Source ZIP not found: $SourceZip" }
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw "Install Git for Windows first." }
+if (-not (Get-Command robocopy -ErrorAction SilentlyContinue)) { throw "robocopy is required (built into Windows)." }
 
 if (-not (Test-Path -LiteralPath $RepoDir)) {
     git clone $RepoUrl $RepoDir
@@ -27,11 +28,8 @@ try {
     $sourceRoot = Join-Path $temp "lan-agent-mesh"
     if (-not (Test-Path -LiteralPath $sourceRoot)) { throw "ZIP does not contain lan-agent-mesh/." }
 
-    foreach ($item in Get-ChildItem -LiteralPath $sourceRoot -Force) {
-        if ($item.Name -ne ".git") {
-            Copy-Item -LiteralPath $item.FullName -Destination $RepoDir -Recurse -Force
-        }
-    }
+    & robocopy $sourceRoot $RepoDir /E /R:1 /W:1 /XD .git
+    if ($LASTEXITCODE -ge 8) { throw "robocopy failed with exit code $LASTEXITCODE" }
 
     Push-Location $RepoDir
     try {
@@ -40,7 +38,8 @@ try {
         git add -A
         if ($LASTEXITCODE -ne 0) { throw "git add failed." }
 
-        if (git diff --cached --quiet) {
+        git diff --cached --quiet
+        if ($LASTEXITCODE -eq 0) {
             Write-Host "No changes to commit."
         } else {
             git commit -m "Add LAN Agent Mesh source v0.2.0-beta.1"
