@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "lan-agent-mesh": {
+      "command": "node",
+      "args": ["D:/Tools/lan-agent-mesh/mcp/dist/index.js"],
+      "env": {
+        "MESH_CONFIG": "C:/Users/you/AppData/Roaming/LANAgentMesh/config.json",
+        "MESH_DAEMON_URL": "https://127.0.0.1:47831",
+        "NODE_EXTRA_CA_CERTS": "C:/Tools/lan-agent-mesh/certs/lan-mesh-ca.crt"
+      }
+    }
+  }
+}
