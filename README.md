@@ -5,11 +5,17 @@ LAN Agent Mesh MCP — a local-network collaboration layer for independent Agent
 **Version:** 0.2.0-beta.1  
 **Status:** Beta candidate; not production-hardened.
 
-## Source
+## Complete source
 
-The complete source tree is provided in [agentLanMCP-source-0.2.0-beta.1.tar.gz](./agentLanMCP-source-0.2.0-beta.1.tar.gz).
+Download the complete source tree: [agentLanMCP-source-0.2.0-beta.1.tar.xz](./agentLanMCP-source-0.2.0-beta.1.tar.xz).
 
 The archive contains the Go Mesh Daemon, TypeScript MCP adapter, persistent multi-agent conversation threads, tests, documentation, example configurations and build scripts. Generated binaries, build output, caches and local credentials are excluded.
+
+Extract with:
+
+```bash
+tar -xJf agentLanMCP-source-0.2.0-beta.1.tar.xz
+```
 
 ## Core design
 
